@@ -4,69 +4,475 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Gift For Kangethe</title>
+<title>For Kangethe 💜</title>
+
 <style>
-  body{margin:0;font-family:Arial,sans-serif;background:#ffe6ef;text-align:center;color:#333;overflow-x:hidden}
-  .page{display:none;padding:30px 20px;min-height:100vh;box-sizing:border-box}
-  .page.active{display:block}
-  #giftPage{display:flex;flex-direction:column;justify-content:center;align-items:center}
-  .gift{font-size:110px;cursor:pointer;animation:bounce 1.2s infinite}
-  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
-  h1{font-size:32px;color:#d6336c}
-  p{font-size:18px;line-height:1.5}
-  button{background:#d6336c;color:white;border:none;padding:15px 30px;font-size:18px;border-radius:30px;cursor:pointer;margin-top:15px}
-  .photos{display:flex;flex-wrap:wrap;justify-content:center;gap:15px;margin-top:20px}
-  .photos img{width:160px;height:200px;object-fit:cover;border-radius:20px;border:4px solid white;box-shadow:0 4px 10px rgba(0,0,0,0.15)}
-  .letter{background:white;padding:20px;border-radius:20px;max-width:500px;margin:20px auto;text-align:left;line-height:1.6}
-  .confetti{font-size:28px}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: #160d2c;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px 20px;
+  background:
+    radial-gradient(circle at top, #8060a9, transparent 55%),
+    linear-gradient(145deg, #160d2c, #39205c);
+}
+
+.small-heading {
+  color: #e3cafa;
+  letter-spacing: 5px;
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 12vw, 85px);
+  color: #f4eaff;
+  text-shadow: 0 0 25px #c49ae8;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #e5d4f5;
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 500px;
+}
+
+.envelope {
+  font-size: 85px;
+  margin: 25px 0;
+  animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+  50% { transform: translateY(-12px); }
+}
+
+.main-btn {
+  border: 1px solid #e9d3ff;
+  color: #29163e;
+  background: #e9d3ff;
+  border-radius: 30px;
+  padding: 15px 28px;
+  font-size: 16px;
+  margin-top: 25px;
+  transition: .3s;
+}
+
+.main-btn:hover {
+  background: white;
+  transform: scale(1.05);
+}
+
+section {
+  padding: 85px 22px;
+  text-align: center;
+}
+
+.section-title {
+  font-size: clamp(30px, 7vw, 43px);
+  color: #e6c9ff;
+  margin-bottom: 20px;
+}
+
+.subtitle {
+  color: #c9b2df;
+  margin-bottom: 35px;
+  line-height: 1.7;
+}
+
+.letter-section {
+  background: linear-gradient(180deg, #211238, #30204b);
+}
+
+.letter {
+  max-width: 650px;
+  margin: auto;
+  padding: 35px 25px;
+  background: #f5eaff;
+  color: #38204c;
+  border-radius: 8px;
+  box-shadow: 0 15px 45px #080411;
+  text-align: left;
+  line-height: 1.9;
+  transform: rotate(-1deg);
+}
+
+.letter h3 {
+  text-align: center;
+  font-size: 27px;
+  margin-bottom: 25px;
+  color: #704b91;
+}
+
+.letter p {
+  margin-bottom: 16px;
+}
+
+.signature {
+  text-align: right;
+  font-style: italic;
+  margin-top: 25px;
+}
+
+.gallery-section {
+  background: #180e2c;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 28px;
+  max-width: 850px;
+  margin: auto;
+}
+
+.photo {
+  background: #f7edff;
+  padding: 12px 12px 35px;
+  box-shadow: 0 10px 25px #080411;
+  transform: rotate(-2deg);
+  transition: .3s;
+}
+
+.photo:nth-child(2) {
+  transform: rotate(2deg);
+}
+
+.photo:nth-child(3) {
+  transform: rotate(-1deg);
+}
+
+.photo:hover {
+  transform: rotate(0) scale(1.04);
+}
+
+.photo img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+}
+
+.photo p {
+  color: #56386d;
+  margin-top: 15px;
+  font-style: italic;
+}
+
+.memories {
+  background: linear-gradient(145deg, #392052, #20102f);
+}
+
+.memory-card {
+  max-width: 650px;
+  margin: 15px auto;
+  padding: 22px;
+  border: 1px solid #a985c5;
+  border-radius: 15px;
+  background: #ffffff0c;
+  line-height: 1.8;
+  color: #eadcf5;
+}
+
+.music-section {
+  background: #180e2c;
+}
+
+.music-disc {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  margin: 30px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  background: radial-gradient(circle, #e8d3ff 0 12%, #583477 13% 55%, #251338 56%);
+  box-shadow: 0 0 35px #9c70c8;
+}
+
+.playing {
+  animation: spin 5s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.cake-section {
+  background: linear-gradient(180deg, #251338, #10091d);
+}
+
+.cake {
+  font-size: 100px;
+  margin: 25px;
+}
+
+.final-message {
+  color: #ead5ff;
+  font-size: 20px;
+  line-height: 1.9;
+  max-width: 600px;
+  margin: auto;
+}
+
+footer {
+  padding: 30px;
+  text-align: center;
+  background: #10091d;
+  color: #bca5d1;
+  font-size: 13px;
+}
+
+.hidden {
+  display: none;
+}
+
+#surprise {
+  margin-top: 25px;
+  color: #f2ddff;
+  line-height: 1.9;
+  font-size: 19px;
+}
+
+@media (max-width: 500px) {
+  section {
+    padding: 65px 18px;
+  }
+
+  .photo img {
+    height: 280px;
+  }
+}
 </style>
 </head>
+
 <body>
 
-<audio id="song" loop>
+<audio id="birthdaySong" loop>
   <source src="Song.mp3" type="audio/mpeg">
 </audio>
 
-<!-- PAGE 1 -->
-<div id="giftPage" class="page active">
-  <div class="gift">🎁</div>
-  <h1>A little gift for you Kangethe...</h1>
-  <p>Someone made this just for you 💖<br>Tap to open it</p>
-  <button onclick="openGift()">Open 💌</button>
+<div class="hero" id="home">
+  <div class="small-heading">A LITTLE SOMETHING FOR YOU</div>
+
+  <h1>Kangethe 💜</h1>
+
+  <p>
+    Some friendships are just too special to fit into words.
+    This little corner of the internet is all yours.
+  </p>
+
+  <div class="envelope">💌</div>
+
+  <p>Ready to open your little surprise?</p>
+
+  <button class="main-btn" onclick="openSurprise()">
+    Tap to open your surprise ✨
+  </button>
 </div>
 
-<!-- PAGE 2 -->
-<div id="mainPage" class="page">
-  <div class="confetti">🎉 🎂 🎈 🎉</div>
-  <h1>Happy Birthday Kangethe! 🎂</h1>
-  <p><b>Today is all about YOU!</b></p>
-
-  <div class="photos">
-    <img src="Photo1.jpg" alt="Photo 1">
-    <img src="Photo2.jpg" alt="Photo 2">
-    <img src="Photo3.jpg" alt="Photo 3">
-  </div>
+<section class="letter-section" id="letter">
+  <h2 class="section-title">A letter for you 💌</h2>
+  <p class="subtitle">A little reminder of how special you are.</p>
 
   <div class="letter">
-    <p>Dear Kangethe,</p>
-    <p>Happy Birthday! I hope this year brings you so much joy, laughter, and all the good things you deserve. You are so special and I'm so lucky to know you.</p>
-    <p>Enjoy your day, smile lots, eat cake, and know you are loved so much! 💕</p>
-    <p><b>With love,<br>Estella ❤️</b></p>
+    <h3>Dear Kangethe,</h3>
+
+    <p>
+      Happy birthdayyyyy! 🥹💜
+    </p>
+
+    <p>
+      Who would have thought that two people who met in high
+      school would still be making memories together?
+      From those school days to now, I'm so glad our paths crossed.
+    </p>
+
+    <p>
+      We've had our random moments, our conversations, our
+      laughter and all those little memories that somehow
+      became special.
+    </p>
+
+    <p>
+      Thank you for being part of my story. I hope this new
+      chapter brings you happiness, beautiful opportunities,
+      endless laughter and everything your heart is hoping for.
+    </p>
+
+    <p>
+      No matter how much time passes, I hope we never run out
+      of stories to tell and memories to make.
+    </p>
+
+    <p>
+      Here's to more years of friendship, more madness and
+      more moments we'll randomly remember and laugh about.
+    </p>
+
+    <p><strong>Happy birthday, Kangethe! 🦖💜</strong></p>
+
+    <div class="signature">
+      With love and friendship,<br>
+      Your girl 💜
+    </div>
+  </div>
+</section>
+
+<section class="gallery-section">
+  <h2 class="section-title">Little pieces of us 📸</h2>
+  <p class="subtitle">
+    Three pictures, a million memories.
+  </p>
+
+  <div class="gallery">
+
+    <div class="photo">
+      <img src="Photo1.jpg" alt="Our memory one">
+      <p>One for the memories 💜</p>
+    </div>
+
+    <div class="photo">
+      <img src="Photo2.jpg" alt="Our memory two">
+      <p>Look at us 🥹</p>
+    </div>
+
+    <div class="photo">
+      <img src="Photo3.jpg" alt="Our memory three">
+      <p>And many more to come ✨</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="memories">
+  <h2 class="section-title">From high school to forever</h2>
+
+  <div class="memory-card">
+    Remember when we were just high-school girls,
+    not knowing how many memories we would make?
   </div>
 
-  <p>🎶 Now playing: Mimi na Wewe 🎶</p>
-  <button onclick="document.getElementById('song').play()">▶ Play Song Again</button>
-  <p style="font-size:14px;margin-top:20px;">Made with love by Estella 💖</p>
-</div>
+  <div class="memory-card">
+    Somehow, the friendship continued beyond those school days.
+    And honestly, that's something worth celebrating.
+  </div>
+
+  <div class="memory-card">
+    Here's to growing, changing, laughing and still having
+    each other's stories to tell. 💜
+  </div>
+</section>
+
+<section class="music-section">
+  <h2 class="section-title">A song for the memories 🎶</h2>
+
+  <p class="subtitle">Some songs just feel like a whole memory.</p>
+
+  <div class="music-disc" id="disc">♫</div>
+
+  <h3>Night Changes</h3>
+  <p class="subtitle">One Direction</p>
+
+  <button class="main-btn" id="musicButton" onclick="toggleMusic()">
+    ▶ Play our song
+  </button>
+</section>
+
+<section class="cake-section">
+  <h2 class="section-title">One more thing... 🎂</h2>
+
+  <div class="cake">🎂</div>
+
+  <p class="final-message">
+    Another year older, another chapter beginning.
+    May this year be filled with beautiful surprises,
+    genuine happiness and reasons to smile.
+  </p>
+
+  <button class="main-btn" onclick="showMessage()">
+    One last surprise 💜
+  </button>
+
+  <div id="surprise" class="hidden">
+    HAPPY BIRTHDAY KANGETHEEEE! 🦖💜<br>
+    You're appreciated more than you know.
+    Here's to us and all the memories still waiting to happen!
+  </div>
+</section>
+
+<footer>
+  Made with 💜, friendship and a little nostalgia.
+  <br><br>
+  A little website, just for Kangethe.
+</footer>
 
 <script>
-function openGift(){
-  document.getElementById('giftPage').classList.remove('active');
-  document.getElementById('mainPage').classList.add('active');
-  var s = document.getElementById('song');
-  s.play();
-  window.scrollTo(0,0);
+const song = document.getElementById("birthdaySong");
+const disc = document.getElementById("disc");
+const musicButton = document.getElementById("musicButton");
+
+async function openSurprise() {
+  try {
+    await song.play();
+    disc.classList.add("playing");
+    musicButton.textContent = "❚❚ Pause our song";
+  } catch (error) {
+    musicButton.textContent = "▶ Tap to play our song";
+  }
+
+  document.getElementById("letter").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+async function toggleMusic() {
+  if (song.paused) {
+    try {
+      await song.play();
+      disc.classList.add("playing");
+      musicButton.textContent = "❚❚ Pause our song";
+    } catch (error) {
+      musicButton.textContent = "Try playing again";
+    }
+  } else {
+    song.pause();
+    disc.classList.remove("playing");
+    musicButton.textContent = "▶ Play our song";
+  }
+}
+
+function showMessage() {
+  document.getElementById("surprise").classList.toggle("hidden");
 }
 </script>
+
 </body>
 </html>
