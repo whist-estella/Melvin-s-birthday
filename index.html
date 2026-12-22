@@ -1,58 +1,71 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A little gift for you Kangethe</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Gift For Kangethe</title>
 <style>
-body{margin:0;background:#ffe6f0;font-family:Arial;text-align:center;color:#5b2a3d}
-.page{display:none;padding:20px}
-.page.active{display:block}
-h1{font-size:42px;margin-top:80px}
-h2{font-size:28px}
-img{width:90%;max-width:350px;border-radius:20px;margin:10px;box-shadow:0 5px 15px rgba(0,0,0,.2)}
-button{background:#ff5c8a;color:white;border:none;padding:15px 30px;font-size:20px;border-radius:30px;margin-top:20px}
-.gift{font-size:100px;margin-top:100px}
-.card{background:white;border-radius:20px;padding:20px;margin:20px}
+  body{margin:0;font-family:Arial,sans-serif;background:#ffe6ef;text-align:center;color:#333;overflow-x:hidden}
+  .page{display:none;padding:30px 20px;min-height:100vh;box-sizing:border-box}
+  .page.active{display:block}
+  #giftPage{display:flex;flex-direction:column;justify-content:center;align-items:center}
+  .gift{font-size:110px;cursor:pointer;animation:bounce 1.2s infinite}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+  h1{font-size:32px;color:#d6336c}
+  p{font-size:18px;line-height:1.5}
+  button{background:#d6336c;color:white;border:none;padding:15px 30px;font-size:18px;border-radius:30px;cursor:pointer;margin-top:15px}
+  .photos{display:flex;flex-wrap:wrap;justify-content:center;gap:15px;margin-top:20px}
+  .photos img{width:160px;height:200px;object-fit:cover;border-radius:20px;border:4px solid white;box-shadow:0 4px 10px rgba(0,0,0,0.15)}
+  .letter{background:white;padding:20px;border-radius:20px;max-width:500px;margin:20px auto;text-align:left;line-height:1.6}
+  .confetti{font-size:28px}
 </style>
 </head>
 <body>
 
 <audio id="song" loop>
-  <source src="song.mp3" type="audio/mpeg">
+  <source src="Song.mp3" type="audio/mpeg">
 </audio>
 
-<div id="p1" class="page active">
-<div class="gift">🎁</div>
-<h2>a little gift for you<br>Kangethe...</h2>
-<p>Tap to open, bestie 💖</p>
-<button onclick="openGift()">Open 💌</button>
+<!-- PAGE 1 -->
+<div id="giftPage" class="page active">
+  <div class="gift">🎁</div>
+  <h1>A little gift for you Kangethe...</h1>
+  <p>Someone made this just for you 💖<br>Tap to open it</p>
+  <button onclick="openGift()">Open 💌</button>
 </div>
 
-<div id="p2" class="page">
-<h1>Happy Birthday<br>Kangethe! 🎂🎉</h1>
-<p>🎶 Now playing: Mimi na Wewe 💖</p>
-<p>My bestie, my child, my headache 😂</p>
-<img src="photo1.jpg">
-<img src="photo2.jpg">
-<div class="card">
-<h2>For you 💖</h2>
-<p>You’re so caring and so childish at the same time, I don’t know how you manage it. One minute you’re taking care of everyone, next minute you’re acting like a 5-year-old 😭<br><br>
-I’m glad I have you. Hope your 23rd is as chaotic and fun as you are!</p>
-</div>
-<div class="card">
-<h2>Funny Memories 😂</h2>
-<img src="photo3.jpg">
-<p>This face... explains everything 😭</p>
-</div>
-<button onclick="document.getElementById('song').pause()">⏸️ Pause Song</button>
-<p>Made with love for Kangethe ❤️</p>
+<!-- PAGE 2 -->
+<div id="mainPage" class="page">
+  <div class="confetti">🎉 🎂 🎈 🎉</div>
+  <h1>Happy Birthday Kangethe! 🎂</h1>
+  <p><b>Today is all about YOU!</b></p>
+
+  <div class="photos">
+    <img src="Photo1.jpg" alt="Photo 1">
+    <img src="Photo2.jpg" alt="Photo 2">
+    <img src="Photo3.jpg" alt="Photo 3">
+  </div>
+
+  <div class="letter">
+    <p>Dear Kangethe,</p>
+    <p>Happy Birthday! I hope this year brings you so much joy, laughter, and all the good things you deserve. You are so special and I'm so lucky to know you.</p>
+    <p>Enjoy your day, smile lots, eat cake, and know you are loved so much! 💕</p>
+    <p><b>With love,<br>Estella ❤️</b></p>
+  </div>
+
+  <p>🎶 Now playing: Mimi na Wewe 🎶</p>
+  <button onclick="document.getElementById('song').play()">▶ Play Song Again</button>
+  <p style="font-size:14px;margin-top:20px;">Made with love by Estella 💖</p>
 </div>
 
 <script>
 function openGift(){
-document.getElementById('p1').classList.remove('active');
-document.getElementById('p2').classList.add('active');
-document.getElementById('song').play();
+  document.getElementById('giftPage').classList.remove('active');
+  document.getElementById('mainPage').classList.add('active');
+  var s = document.getElementById('song');
+  s.play();
+  window.scrollTo(0,0);
 }
 </script>
 </body>
