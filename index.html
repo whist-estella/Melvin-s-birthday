@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A little gift for you Kangethe</title>
+<style>
+body{margin:0;background:#ffe6f0;font-family:Arial;text-align:center;color:#5b2a3d}
+.page{display:none;padding:20px}
+.page.active{display:block}
+h1{font-size:42px;margin-top:80px}
+h2{font-size:28px}
+img{width:90%;max-width:350px;border-radius:20px;margin:10px;box-shadow:0 5px 15px rgba(0,0,0,.2)}
+button{background:#ff5c8a;color:white;border:none;padding:15px 30px;font-size:20px;border-radius:30px;margin-top:20px}
+.gift{font-size:100px;margin-top:100px}
+.card{background:white;border-radius:20px;padding:20px;margin:20px}
+</style>
+</head>
+<body>
+
+<audio id="song" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div id="p1" class="page active">
+<div class="gift">🎁</div>
+<h2>a little gift for you<br>Kangethe...</h2>
+<p>Tap to open, bestie 💖</p>
+<button onclick="openGift()">Open 💌</button>
+</div>
+
+<div id="p2" class="page">
+<h1>Happy Birthday<br>Kangethe! 🎂🎉</h1>
+<p>🎶 Now playing: Mimi na Wewe 💖</p>
+<p>My bestie, my child, my headache 😂</p>
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<div class="card">
+<h2>For you 💖</h2>
+<p>You’re so caring and so childish at the same time, I don’t know how you manage it. One minute you’re taking care of everyone, next minute you’re acting like a 5-year-old 😭<br><br>
+I’m glad I have you. Hope your 23rd is as chaotic and fun as you are!</p>
+</div>
+<div class="card">
+<h2>Funny Memories 😂</h2>
+<img src="photo3.jpg">
+<p>This face... explains everything 😭</p>
+</div>
+<button onclick="document.getElementById('song').pause()">⏸️ Pause Song</button>
+<p>Made with love for Kangethe ❤️</p>
+</div>
+
+<script>
+function openGift(){
+document.getElementById('p1').classList.remove('active');
+document.getElementById('p2').classList.add('active');
+document.getElementById('song').play();
+}
+</script>
+</body>
+</html>
